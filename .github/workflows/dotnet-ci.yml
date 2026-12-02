@@ -40,3 +40,11 @@ jobs:
         with:
           name: Netak-Desktop-win-x64
           path: Release_EXE/Netak.exe
+
+      - name: Create GitHub Release with Netak.exe
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Release_EXE/Netak.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
