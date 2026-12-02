@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Netak</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Authors>م/جبران عبدالوهاب</Authors>
+    <Company>م/جبران عبدالوهاب</Company>
+    <Product>نتك - Netak</Product>
+    <Description>تطبيق نتك الذكي لمتابعة استهلاك الإنترنت وحماية الباقة - تطوير م/جبران عبدالوهاب</Description>
+    <Copyright>جميع الحقوق محفوظة © 2026 م/جبران عبدالوهاب</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Netak.Core\Netak.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+  </ItemGroup>
+</Project>
