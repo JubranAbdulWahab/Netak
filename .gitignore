@@ -1,0 +1,32 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.trx
+*.coverage
+
+## Build Outputs
+Release_EXE/
+publish/
+
+## Local SQLite Databases
+*.db
+*.db-shm
+*.db-wal
+
+## OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
