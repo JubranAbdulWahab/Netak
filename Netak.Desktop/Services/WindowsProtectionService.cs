@@ -44,7 +44,7 @@ public class WindowsProtectionService
         if (!string.IsNullOrWhiteSpace(wifiSsid) && !wifiSsid.StartsWith("Ethernet"))
         {
             string cost = block ? "Fixed" : "Unrestricted";
-            RunCommand("netsh", $"wlan set profileparameter name="{wifiSsid}" cost={cost}");
+            RunCommand("netsh", $"wlan set profileparameter name=\"{wifiSsid}\" cost={cost}");
         }
 
         if (block)
@@ -76,8 +76,8 @@ public class WindowsProtectionService
         string appName = Path.GetFileNameWithoutExtension(executablePath);
         string safeRuleName = $"Netak_Block_{appName}_{Math.Abs(executablePath.GetHashCode())}";
 
-        int outCode = RunCommand("netsh", $"advfirewall firewall add rule name="{safeRuleName}_OUT" dir=out action=block program="{executablePath}" enable=yes");
-        int inCode = RunCommand("netsh", $"advfirewall firewall add rule name="{safeRuleName}_IN" dir=in action=block program="{executablePath}" enable=yes");
+        int outCode = RunCommand("netsh", $"advfirewall firewall add rule name=\"{safeRuleName}_OUT\" dir=out action=block program=\"{executablePath}\" enable=yes");
+        int inCode = RunCommand("netsh", $"advfirewall firewall add rule name=\"{safeRuleName}_IN\" dir=in action=block program=\"{executablePath}\" enable=yes");
 
         if (outCode == 0 || inCode == 0)
             return (true, safeRuleName, $"تم قطع الإنترنت عن {appName} بنجاح عبر جدار الحماية.");
@@ -88,8 +88,8 @@ public class WindowsProtectionService
     public bool UnblockApplication(string ruleName)
     {
         if (string.IsNullOrWhiteSpace(ruleName)) return false;
-        int c1 = RunCommand("netsh", $"advfirewall firewall delete rule name="{ruleName}_OUT"");
-        int c2 = RunCommand("netsh", $"advfirewall firewall delete rule name="{ruleName}_IN"");
+        int c1 = RunCommand("netsh", $"advfirewall firewall delete rule name=\"{ruleName}_OUT\"");
+        int c2 = RunCommand("netsh", $"advfirewall firewall delete rule name=\"{ruleName}_IN\"");
         return c1 == 0 || c2 == 0;
     }
 
