@@ -10,11 +10,11 @@
     <AssemblyName>Netak</AssemblyName>
     <ApplicationIcon>Assets\netak.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Authors>ظ…/ط¬ط¨ط±ط§ظ† ط¹ط¨ط¯ط§ظ„ظˆظ‡ط§ط¨</Authors>
-    <Company>ظ…/ط¬ط¨ط±ط§ظ† ط¹ط¨ط¯ط§ظ„ظˆظ‡ط§ط¨</Company>
-    <Product>ظ†طھظƒ - Netak</Product>
-    <Description>طھط·ط¨ظٹظ‚ ظ†طھظƒ ط§ظ„ط°ظƒظٹ ظ„ظ…طھط§ط¨ط¹ط© ط§ط³طھظ‡ظ„ط§ظƒ ط§ظ„ط¥ظ†طھط±ظ†طھ ظˆط­ظ…ط§ظٹط© ط§ظ„ط¨ط§ظ‚ط© - طھط·ظˆظٹط± ظ…/ط¬ط¨ط±ط§ظ† ط¹ط¨ط¯ط§ظ„ظˆظ‡ط§ط¨</Description>
-    <Copyright>ط¬ظ…ظٹط¹ ط§ظ„ط­ظ‚ظˆظ‚ ظ…ط­ظپظˆط¸ط© آ© 2026 ظ…/ط¬ط¨ط±ط§ظ† ط¹ط¨ط¯ط§ظ„ظˆظ‡ط§ط¨</Copyright>
+    <Authors>م/جبران عبدالوهاب</Authors>
+    <Company>م/جبران عبدالوهاب</Company>
+    <Product>نتك - Netak</Product>
+    <Description>تطبيق نتك الذكي لمتابعة استهلاك الإنترنت وحماية الباقة - تطوير م/جبران عبدالوهاب</Description>
+    <Copyright>جميع الحقوق محفوظة © 2026 م/جبران عبدالوهاب</Copyright>
     <Version>1.1.0</Version>
     <FileVersion>1.1.0.0</FileVersion>
   </PropertyGroup>

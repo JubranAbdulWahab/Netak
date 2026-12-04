@@ -24,7 +24,7 @@ public class AccurateTrafficReader
 
         long totalDeltaRx = 0;
         long totalDeltaTx = 0;
-        string activeAdapterName = "ط؛ظٹط± ظ…طھطµظ„";
+        string activeAdapterName = "غير متصل";
 
         foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
         {
