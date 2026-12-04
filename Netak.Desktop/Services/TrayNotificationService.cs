@@ -14,14 +14,14 @@ public sealed class TrayNotificationService : IDisposable
     public TrayNotificationService()
     {
         var menu = new ContextMenuStrip();
-        menu.Items.Add("ظپطھط­ ظ†طھظƒ - Netak", null, (_, _) => ToggleWindowRequested?.Invoke());
+        menu.Items.Add("فتح نتك - Netak", null, (_, _) => ToggleWindowRequested?.Invoke());
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("ط®ط±ظˆط¬ ظ†ظ‡ط§ط¦ظٹ", null, (_, _) => ExitRequested?.Invoke());
+        menu.Items.Add("خروج نهائي", null, (_, _) => ExitRequested?.Invoke());
 
         _notifyIcon = new NotifyIcon
         {
             Icon = LoadAppIcon(),
-            Text = "ظ†طھظƒ - ظ…طھط§ط¨ط¹ط© ط§ط³طھظ‡ظ„ط§ظƒ ط§ظ„ط¥ظ†طھط±ظ†طھ",
+            Text = "نتك - متابعة استهلاك الإنترنت",
             Visible = true,
             ContextMenuStrip = menu
         };
@@ -37,7 +37,7 @@ public sealed class TrayNotificationService : IDisposable
 
     public void UpdateTooltip(string remainingText, string speedText)
     {
-        string text = $"ظ†طھظƒ | ظ…طھط¨ظ‚ظٹ: {remainingText} | {speedText}";
+        string text = $"نتك | متبقي: {remainingText} | {speedText}";
         _notifyIcon.Text = text.Length > 63 ? text[..63] : text;
     }
 

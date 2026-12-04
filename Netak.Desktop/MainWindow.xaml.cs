@@ -43,7 +43,7 @@ public partial class MainWindow : Window
 
         PositionFlyoutAboveTaskbar();
         _currentWifiSsid = _networkService.GetActiveWifiSsid();
-        RefreshAllUi(new TrafficSample(0, 0, 0, "ط¬ط§ط±ظٹ ط§ظ„ط§طھطµط§ظ„..."));
+        RefreshAllUi(new TrafficSample(0, 0, 0, "جاري الاتصال..."));
 
         _timer.Interval = TimeSpan.FromSeconds(1);
         _timer.Tick += Timer_Tick;
@@ -125,8 +125,8 @@ public partial class MainWindow : Window
         long liveMonthly = periods.MonthlyBytes + _pendingPeriodBytes;
 
         string networkDisplay = !string.IsNullOrWhiteSpace(_currentWifiSsid)
-            ? $"ظ…طھطµظ„ ط¨ظ€: {_currentWifiSsid}"
-            : $"ط§ظ„ط´ط¨ظƒط©: {sample.AdapterName}";
+            ? $"متصل بـ: {_currentWifiSsid}"
+            : $"الشبكة: {sample.AdapterName}";
         TxtWifiName.Text = networkDisplay;
 
         string remainingText = snapshot.RemainingGb >= 1.0
@@ -134,8 +134,8 @@ public partial class MainWindow : Window
             : $"{QuotaSnapshot.BytesToMb(snapshot.RemainingBytes):0.0} MB";
 
         TxtRemaining.Text = remainingText;
-        TxtTotalQuota.Text = $"ظ…ظ† {snapshot.TotalGb:0.00} GB";
-        TxtConsumed.Text = $"ظ…ط³طھظ‡ظ„ظƒ: {snapshot.ConsumedGb:0.00} GB";
+        TxtTotalQuota.Text = $"من {snapshot.TotalGb:0.00} GB";
+        TxtConsumed.Text = $"مستهلك: {snapshot.ConsumedGb:0.00} GB";
 
         string downText = FormatSpeed(sample.DownloadBytesPerSec);
         TxtDownSpeed.Text = downText;
@@ -169,8 +169,8 @@ public partial class MainWindow : Window
             {
                 if (_alertSettings.LastLowAlertKey != "FIRED")
                 {
-                    _tray.ShowNotification("طھظ†ط¨ظٹظ‡ ط§ظ†ط®ظپط§ط¶ ط§ظ„ط¨ط§ظ‚ط© â€” ظ†طھظƒ",
-                        $"ط¨ط§ظ‚ظٹ ظ„ظƒ ظ…ظ† ط§ظ„ط¨ط§ظ‚ط© {snapshot.RemainingGb:0.##} ط؛ظٹط؛ط§ (ط§ظ„ط­ط¯ ط§ظ„ظ…ط­ط¯ط¯: {_alertSettings.LowRemainingThresholdGb:0.##} GB).");
+                    _tray.ShowNotification("تنبيه انخفاض الباقة — نتك",
+                        $"باقي لك من الباقة {snapshot.RemainingGb:0.##} غيغا (الحد المحدد: {_alertSettings.LowRemainingThresholdGb:0.##} GB).");
                     _alertSettings.LastLowAlertKey = "FIRED";
                     settingsChanged = true;
                 }
@@ -184,24 +184,24 @@ public partial class MainWindow : Window
 
         if (_alertSettings.DailyLimitGb > 0 && dailyGb >= _alertSettings.DailyLimitGb && _alertSettings.LastDailyAlertKey != dailyKey)
         {
-            _tray.ShowNotification("طھط¬ط§ظˆط² ط§ظ„ط­ط¯ ط§ظ„ظٹظˆظ…ظٹ â€” ظ†طھظƒ",
-                $"ط§ط³طھظ‡ظ„ظƒطھ ط§ظ„ظٹظˆظ… {dailyGb:0.00} GB ظˆطھط¬ط§ظˆط²طھ ط§ظ„ط­ط¯ ط§ظ„ظ…ط­ط¯ط¯ ({_alertSettings.DailyLimitGb:0.00} GB).");
+            _tray.ShowNotification("تجاوز الحد اليومي — نتك",
+                $"استهلكت اليوم {dailyGb:0.00} GB وتجاوزت الحد المحدد ({_alertSettings.DailyLimitGb:0.00} GB).");
             _alertSettings.LastDailyAlertKey = dailyKey;
             settingsChanged = true;
         }
 
         if (_alertSettings.WeeklyLimitGb > 0 && weeklyGb >= _alertSettings.WeeklyLimitGb && _alertSettings.LastWeeklyAlertKey != weeklyKey)
         {
-            _tray.ShowNotification("طھط¬ط§ظˆط² ط§ظ„ط­ط¯ ط§ظ„ط£ط³ط¨ظˆط¹ظٹ â€” ظ†طھظƒ",
-                $"ط§ط³طھظ‡ظ„ظƒطھ ظ‡ط°ط§ ط§ظ„ط£ط³ط¨ظˆط¹ {weeklyGb:0.00} GB ظˆطھط¬ط§ظˆط²طھ ط§ظ„ط­ط¯ ط§ظ„ظ…ط­ط¯ط¯ ({_alertSettings.WeeklyLimitGb:0.00} GB).");
+            _tray.ShowNotification("تجاوز الحد الأسبوعي — نتك",
+                $"استهلكت هذا الأسبوع {weeklyGb:0.00} GB وتجاوزت الحد المحدد ({_alertSettings.WeeklyLimitGb:0.00} GB).");
             _alertSettings.LastWeeklyAlertKey = weeklyKey;
             settingsChanged = true;
         }
 
         if (_alertSettings.MonthlyLimitGb > 0 && monthlyGb >= _alertSettings.MonthlyLimitGb && _alertSettings.LastMonthlyAlertKey != monthlyKey)
         {
-            _tray.ShowNotification("طھط¬ط§ظˆط² ط§ظ„ط­ط¯ ط§ظ„ط´ظ‡ط±ظٹ â€” ظ†طھظƒ",
-                $"ط§ط³طھظ‡ظ„ظƒطھ ظ‡ط°ط§ ط§ظ„ط´ظ‡ط± {monthlyGb:0.00} GB ظˆطھط¬ط§ظˆط²طھ ط§ظ„ط­ط¯ ط§ظ„ظ…ط­ط¯ط¯ ({_alertSettings.MonthlyLimitGb:0.00} GB).");
+            _tray.ShowNotification("تجاوز الحد الشهري — نتك",
+                $"استهلكت هذا الشهر {monthlyGb:0.00} GB وتجاوزت الحد المحدد ({_alertSettings.MonthlyLimitGb:0.00} GB).");
             _alertSettings.LastMonthlyAlertKey = monthlyKey;
             settingsChanged = true;
         }
@@ -285,7 +285,7 @@ public partial class MainWindow : Window
             !TryParseGb(TxtSetWeeklyLimit.Text, out double weeklyGb) ||
             !TryParseGb(TxtSetMonthlyLimit.Text, out double monthlyGb))
         {
-            TxtStatusBar.Text = "ظٹط±ط¬ظ‰ ط¥ط¯ط®ط§ظ„ ط£ط±ظ‚ط§ظ… طµط­ظٹط­ط© ظپظٹ ط­ظ‚ظˆظ„ ط§ظ„ط¥ط¹ط¯ط§ط¯ط§طھ.";
+            TxtStatusBar.Text = "يرجى إدخال أرقام صحيحة في حقول الإعدادات.";
             return;
         }
 
@@ -304,7 +304,7 @@ public partial class MainWindow : Window
         _storage.SaveAlertSettings(_alertSettings);
 
         SettingsPanel.Visibility = Visibility.Collapsed;
-        TxtStatusBar.Text = "طھظ… ط­ظپط¸ ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط¨ط§ظ‚ط© ظˆط§ظ„ط¥ط´ط¹ط§ط±ط§طھ ط¨ظ†ط¬ط§ط­ âœ“";
+        TxtStatusBar.Text = "تم حفظ إعدادات الباقة والإشعارات بنجاح ✓";
         RefreshAllUi(new TrafficSample(0, 0, 0, _currentWifiSsid));
     }
 
@@ -327,14 +327,14 @@ public partial class MainWindow : Window
     {
         if (!TryParseGb(TxtActualRemainingGb.Text, out double actualGb))
         {
-            TxtStatusBar.Text = "ط£ط¯ط®ظ„ ط±ظ‚ظ…ط§ظ‹ طµط­ظٹط­ط§ظ‹ ظ„ظ„ط±طµظٹط¯ ط§ظ„ظ…طھط¨ظ‚ظٹ (ظ…ط«ط§ظ„: 11.35).";
+            TxtStatusBar.Text = "أدخل رقماً صحيحاً للرصيد المتبقي (مثال: 11.35).";
             return;
         }
 
         var snapshot = _quotaEngine.CalibrateRemainingGb(actualGb);
         _storage.SaveSnapshot(snapshot);
         CalibratePanel.Visibility = Visibility.Collapsed;
-        TxtStatusBar.Text = "طھظ…طھ ظ…ط¹ط§ظٹط±ط© ط§ظ„ط±طµظٹط¯ ط§ظ„ظپط¹ظ„ظٹ ط¨ظ†ط¬ط§ط­ âœ“";
+        TxtStatusBar.Text = "تمت معايرة الرصيد الفعلي بنجاح ✓";
         RefreshAllUi(new TrafficSample(0, 0, 0, _currentWifiSsid));
     }
 
@@ -376,11 +376,11 @@ public partial class MainWindow : Window
         if (_blockedRules.TryGetValue(app.ExecutablePath, out string? rule) && _protection.UnblockApplication(rule))
         {
             _blockedRules.Remove(app.ExecutablePath);
-            TxtStatusBar.Text = $"طھظ… ظپظƒ ط§ظ„ط­ط¸ط± ط¹ظ† {app.AppName} âœ“";
+            TxtStatusBar.Text = $"تم فك الحظر عن {app.AppName} ✓";
         }
         else
         {
-            TxtStatusBar.Text = $"ظ„ط§ طھظˆط¬ط¯ ظ‚ط§ط¹ط¯ط© ط­ط¸ط± ظ…ط³ط¬ظ„ط© ظ„ظ€ {app.AppName}.";
+            TxtStatusBar.Text = $"لا توجد قاعدة حظر مسجلة لـ {app.AppName}.";
         }
     }
 
@@ -392,7 +392,7 @@ public partial class MainWindow : Window
         }
         catch
         {
-            TxtStatusBar.Text = "طھط¹ط°ط± ظپطھط­ ط¨ظˆط§ط¨ط© ظٹظ…ظ† ظپظˆط±ط¬ظٹ.";
+            TxtStatusBar.Text = "تعذر فتح بوابة يمن فورجي.";
         }
     }
 
@@ -402,8 +402,8 @@ public partial class MainWindow : Window
         if (!_shownBackgroundHint)
         {
             _shownBackgroundHint = true;
-            _tray.ShowNotification("ظ†طھظƒ ظٹط¹ظ…ظ„ ظپظٹ ط§ظ„ط®ظ„ظپظٹط©",
-                "ط³ظٹط³طھظ…ط± ط§ظ„طھط·ط¨ظٹظ‚ ط¨ط­ط³ط§ط¨ ط§ظ„ط¨ط§ظ‚ط© ظˆط¥ط±ط³ط§ظ„ ط§ظ„طھظ†ط¨ظٹظ‡ط§طھ ظ…ظ† ط§ظ„ط´ط±ظٹط· ط§ظ„ط³ظپظ„ظٹ.", isWarning: false);
+            _tray.ShowNotification("نتك يعمل في الخلفية",
+                "سيستمر التطبيق بحساب الباقة وإرسال التنبيهات من الشريط السفلي.", isWarning: false);
         }
     }
 
